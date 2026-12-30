@@ -1,10 +1,11 @@
 import pygame
 import settings
+from snake import Snake
 
 pygame.init()
 
-screen = pygame.display.set_mode((settings.WIDTH, settings.HEIGHT)) # CREATES WINDOW
-pygame.display.set_caption("SNAKE GAME") # WINDOW TITLE
+screen = pygame.display.set_mode((settings.WIDTH, settings.HEIGHT))
+pygame.display.set_caption("SNAKE GAME")
 clock = pygame.time.Clock()
 
 # Draw the checkerboard grid
@@ -22,21 +23,23 @@ def draw_grid():
             x = col * settings.CELL_SIZE
             y = row * settings.CELL_SIZE + settings.SCORE_DISPLAY_HEIGHT
 
-            pygame.draw.rect(screen, colour, (x, y, settings.CELL_SIZE, settings.CELL_SIZE))
+            pygame.draw.rect(screen, colour, 
+                (x, y, settings.CELL_SIZE, settings.CELL_SIZE))
 
 running = True
+snake = Snake()
 
 # Main game loop
 while running:
-    # Event handling
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-    # Clear previous frame before drawing the next one
+    # Clear previous frame before rendering the next one
     screen.fill(settings.BACKGROUND_COLOUR)
     draw_grid()
+    snake.draw(screen)
     pygame.display.flip()
     clock.tick(settings.FPS)
 
-pygame.QUIT()
+pygame.quit()

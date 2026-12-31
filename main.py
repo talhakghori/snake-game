@@ -29,11 +29,17 @@ def draw_grid():
 running = True
 snake = Snake()
 
+MOVE_EVENT = pygame.USEREVENT
+interval = int(1000 / settings.SNAKE_SPEED)
+pygame.time.set_timer(MOVE_EVENT, interval)
+
 # Main game loop
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        elif event.type == MOVE_EVENT:
+            snake.move()
 
     # Clear previous frame before rendering the next one
     screen.fill(settings.BACKGROUND_COLOUR)

@@ -31,3 +31,10 @@ class Snake:
             (headx + 28, heady + 12), settings.EYE_RADIUS)
         pygame.draw.circle(screen, settings.EYE_COLOUR,
             (headx + 28, heady + 28), settings.EYE_RADIUS)
+
+    def move(self):
+        headx, heady = self.body[0]
+        directionx, directiony = self.direction
+        new_head = (headx + directionx, heady + directiony)
+        self.body.insert(0, new_head)
+        self.body.pop()

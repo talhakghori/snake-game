@@ -40,6 +40,15 @@ while running:
             running = False
         elif event.type == MOVE_EVENT:
             snake.move()
+        elif event.type == pygame.KEYDOWN:
+            if event.key in (pygame.K_w, pygame.K_UP):
+                snake.change_direction((0, -1))
+            elif event.key in (pygame.K_s, pygame.K_DOWN):
+                snake.change_direction((0, 1))
+            elif event.key in (pygame.K_a, pygame.K_LEFT):
+                snake.change_direction((-1, 0))
+            elif event.key in (pygame.K_d, pygame.K_RIGHT):
+                snake.change_direction((1, 0))
 
     # Clear previous frame before rendering the next one
     screen.fill(settings.BACKGROUND_COLOUR)
